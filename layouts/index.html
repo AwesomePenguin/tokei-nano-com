@@ -1,11 +1,15 @@
 {{ define "main" }}
   {{ $work := partial "current-work.html" . }}
-  <section class="hero" aria-labelledby="hero-title">
+  {{ $heroSizes := "100vw" }}
+  {{ if eq $work.Params.work_id "hoshinoko" }}
+    {{ $heroSizes = "(max-width: 760px) max(1362px, 158svh), 100vw" }}
+  {{ end }}
+  <section class="hero" data-hero-work="{{ $work.Params.work_id }}" aria-labelledby="hero-title">
     <picture>
       {{ range slice "avif" "webp" }}
-        <source type="image/{{ . }}" srcset="{{ printf "images/%s-960.%s" $work.Params.hero_base . | relURL }} 960w, {{ printf "images/%s-1600.%s" $work.Params.hero_base . | relURL }} 1600w, {{ printf "images/%s-2400.%s" $work.Params.hero_base . | relURL }} 2400w" sizes="100vw">
+        <source type="image/{{ . }}" srcset="{{ printf "images/%s-960.%s" $work.Params.hero_base . | relURL }} 960w, {{ printf "images/%s-1600.%s" $work.Params.hero_base . | relURL }} 1600w, {{ printf "images/%s-2400.%s" $work.Params.hero_base . | relURL }} 2400w" sizes="{{ $heroSizes }}">
       {{ end }}
-      <img class="hero-image" src="{{ printf "images/%s-1600.jpg" $work.Params.hero_base | relURL }}" srcset="{{ printf "images/%s-960.jpg" $work.Params.hero_base | relURL }} 960w, {{ printf "images/%s-1600.jpg" $work.Params.hero_base | relURL }} 1600w, {{ printf "images/%s-2400.jpg" $work.Params.hero_base | relURL }} 2400w" sizes="100vw" width="{{ $work.Params.hero_width }}" height="{{ $work.Params.hero_height }}" alt="{{ $work.Params.hero_alt }}" decoding="async" fetchpriority="high">
+      <img class="hero-image" src="{{ printf "images/%s-1600.jpg" $work.Params.hero_base | relURL }}" srcset="{{ printf "images/%s-960.jpg" $work.Params.hero_base | relURL }} 960w, {{ printf "images/%s-1600.jpg" $work.Params.hero_base | relURL }} 1600w, {{ printf "images/%s-2400.jpg" $work.Params.hero_base | relURL }} 2400w" sizes="{{ $heroSizes }}" width="{{ $work.Params.hero_width }}" height="{{ $work.Params.hero_height }}" alt="{{ $work.Params.hero_alt }}" decoding="async" fetchpriority="high">
     </picture>
     <div class="hero-shade"></div>
     <div class="hero-copy reveal">

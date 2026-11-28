@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 [params]
   featured_work = ""
   description = "時計奈野（Tokei Nano）公式サイト。バーチャルアイドル、J-popアーティスト。"
-  image = "/images/sp3-cover-1440.jpg"
+  image = "/images/sp4-cover-1440.jpg"
 
 [languages]
   [languages.ja]

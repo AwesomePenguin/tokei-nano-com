@@ -18,6 +18,11 @@ All publicly announced works, including upcoming releases, live in multilingual
 page bundles under `content/works/<slug>/`. Each has its own page at
 `/works/<slug>/`, `/en/works/<slug>/`, and `/zh-cn/works/<slug>/`. The `/works/`
 index displays square covers in a grid, newest release first.
+SP4, `星の子` (Hoshinoko), is announced and featured on the homepage, with its
+permanent page at `/works/hoshinoko/` and localized equivalents. It releases on
+December 11, 2026 at listener-local midnight. The existing SP3 and `hello world`
+pages remain available. SP4 includes HyperFollow pre-save and release-gated
+Spotify, Apple Music, and YouTube Music links.
 The index omits the social-links and production sections. SP3 uses
 `/works/bohimei/`; the previous `/works/boshimei/` URLs redirect to it in each
 language. English works can use `title_note` for romanization and translated
@@ -61,6 +66,15 @@ rather than receiving an attached image file.
 - Add only available platform URLs. `presave_url` is optional; each `platforms`
   entry may contain a release-gated `listen_url` and/or an always-visible
   `artist_url`, with UI translation keys in `listen_label` and `artist_label`.
+
+SP4 artwork is derived from the approved `main-1-lock` set in the
+`midnight-radio-cafe` project (`media/sp4/shared/img/locked/main-1-lock/`):
+`album cover.png` for square covers and `main-no-text.png` for heroes. Web
+derivatives live under `static/images/sp4-*`; the originals are left unchanged.
+On mobile, SP4's hero copy sits above the character, with a minimum hero height
+of 760px to keep the text clear of her face. Other works keep their existing
+hero layout. SP4's mobile `sizes` accounts for the wide image's cover crop rather
+than only the viewport width, so the character stays sharp.
 
 Countdowns, pre-save visibility, direct streaming links, and share text switch at
 the work's release time on both surfaces, including for visitors who leave the

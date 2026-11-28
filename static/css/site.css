@@ -156,6 +156,10 @@ footer p { margin: 0; }
   .hero-image { object-position: center; }
   .hero-shade { background: linear-gradient(0deg, rgba(13, 14, 21, .84), rgba(13, 14, 21, .18) 72%); }
   .hero-copy { padding-bottom: 6.5rem; }
+  .hero[data-hero-work="hoshinoko"] { min-height: max(88svh, 760px); }
+  .hero[data-hero-work="hoshinoko"] > picture { position: absolute; inset: 0; }
+  .hero[data-hero-work="hoshinoko"] .hero-copy { align-self: start; padding: 6.5rem 0 5rem; }
+  .hero[data-hero-work="hoshinoko"] .hero-shade { background: linear-gradient(180deg, rgba(13, 14, 21, .58), rgba(13, 14, 21, .1) 55%, rgba(13, 14, 21, .4)); }
   h1 { font-size: 3.2rem; }
   h2 { font-size: 2rem; }
   .intro { font-size: 1.05rem; }

@@ -48,11 +48,13 @@ after(() => rmSync(output, { recursive: true, force: true }));
 test("all languages share the latest work's release data and introduction", () => {
   for (const language of languages) {
     const home = html(standard.destination, language);
-    const work = html(standard.destination, language, "works", "bohimei");
-    assert.match(home, /data-work="bohimei"/);
+    const work = html(standard.destination, language, "works", "hoshinoko");
+    assert.match(home, /data-work="hoshinoko"/);
     assert.match(home, /class="hero"/);
     assert.doesNotMatch(work, /class="hero"/);
-    assert.match(work, /<h1 id="release-title">墓碑銘<\/h1>/);
+    assert.match(work, /<h1 id="release-title">星の子<\/h1>/);
+    assert.match(home, /images\/sp4-hero-1600.jpg/);
+    assert.match(home, /og:image" content="https:\/\/tokeinano.com\/images\/sp4-cover-1440.jpg"/);
     assert.equal(
       fragment(home, '<div class="release-countdown"', '<div class="share-action">'),
       fragment(work, '<div class="release-countdown"', '<div class="share-action">'),
@@ -62,15 +64,22 @@ test("all languages share the latest work's release data and introduction", () =
       fragment(work, '<section class="song-story"', '</section>'),
     );
     const prefix = language ? `${language}/` : "";
-    assert.ok(home.includes(`data-share-url="https://tokeinano.com/${prefix}works/bohimei/"`));
+    assert.ok(home.includes(`data-share-url="https://tokeinano.com/${prefix}works/hoshinoko/"`));
     assert.ok(home.includes(`class="work-back" href="/${prefix}works/"`));
     assert.ok(home.includes({
       "": "すべての作品を見る",
       en: "View all works",
       "zh-cn": "查看全部作品",
     }[language]));
-    assert.match(work, /data-release-at="2026-11-13T00:00:00"/);
-    assert.match(work, /hyperfollow\/b17afa7\/TnSTHNMevQm/);
+    assert.match(work, /data-release-at="2026-12-11T00:00:00"/);
+    assert.match(work, /hyperfollow\/821d432\/D3NabA1tw6I/);
+    const listenUrls = [...work.matchAll(/href="([^"]+)"[^>]*data-release-link hidden/g)]
+      .map(([, url]) => url);
+    assert.deepEqual(listenUrls, [
+      "https://open.spotify.com/album/7Dl2wfmta6DuB26CT1JyfE",
+      "https://music.apple.com/album/6835474295",
+      "https://music.youtube.com/playlist?list=OLAK5uy_ngTRpZcWMbBgNYQkdq49zu1PA5lj-8BuE",
+    ]);
     assert.match(work, /href="https:\/\/www.youtube.com\/channel\/UC5Mh4QhLUjsADBSxrZg5r4Q"/);
     const alias = html(standard.destination, language, "works", "boshimei");
     assert.ok(alias.includes(`https://tokeinano.com/${prefix}works/bohimei/`));
@@ -96,11 +105,13 @@ test("public credits use the Lost Raven alias without exposing personal contact 
 test("cover grid includes upcoming and released works, ordered by release", () => {
   for (const language of languages) {
     const index = html(standard.destination, language, "works");
-    assert.equal((index.match(/class="work-card reveal"/g) || []).length, 2);
+    assert.equal((index.match(/class="work-card reveal"/g) || []).length, 3);
+    assert.ok(index.indexOf("works/hoshinoko/") < index.indexOf("works/bohimei/"));
     assert.ok(index.indexOf("works/bohimei/") < index.indexOf("works/hello-world/"));
     assert.doesNotMatch(index, /class="about"|class="credits"/);
     assert.match(html(standard.destination, language, "works", "bohimei"), /class="about"/);
     assert.match(index, /sp3-cover-960.jpg/);
+    assert.match(index, /sp4-cover-960.jpg/);
     assert.match(index, /hello-world-cover-960.jpg/);
     const oldWork = html(standard.destination, language, "works", "hello-world");
     assert.match(oldWork, /data-release-at="2026-10-09T00:00:00(?:\+|&#43;)08:00"/);
@@ -119,6 +130,7 @@ test("manual override changes homepage content, hero, metadata, and share target
     assert.match(home, /og:image" content="https:\/\/tokeinano.com\/images\/hello-world-cover-1440.jpg"/);
     assert.match(home, /data-share-url="https:\/\/tokeinano.com\/(?:en\/|zh-cn\/)?works\/hello-world\/"/);
     assert.match(html(overridden.destination, language, "works", "bohimei"), /data-work="bohimei"/);
+    assert.match(html(overridden.destination, language, "works", "hoshinoko"), /data-work="hoshinoko"/);
   }
 });
 
@@ -129,9 +141,11 @@ test("unknown manual override fails explicitly", () => {
 });
 
 test("localized SP3 copy and English title annotation appear on both surfaces", () => {
+  const sp3 = build("sp3", "bohimei");
+  assert.equal(sp3.status, 0, sp3.stdout + sp3.stderr);
   for (const language of languages) {
     for (const segments of [[language], [language, "works", "bohimei"]]) {
-      const page = html(standard.destination, ...segments);
+      const page = html(sp3.destination, ...segments);
       assert.doesNotMatch(page, /自行车看起来变小了|照片早已在墙上微笑|悼念的不是|the bicycle looks smaller|a photograph is already smiling|memorial to youth|小さく見える自転車|壁の中ですでに笑う写真|この曲が弔う/);
       if (language === "en") {
         assert.match(page, /class="work-title-note">Bohimei — Epitaph/);
@@ -147,7 +161,7 @@ test("localized SP3 copy and English title annotation appear on both surfaces", 
 
 test("share targets have complete localized social metadata and existing JPEG artwork", () => {
   for (const language of languages) {
-    for (const work of ["bohimei", "hello-world"]) {
+    for (const work of ["hoshinoko", "bohimei", "hello-world"]) {
       const prefix = language ? `${language}/` : "";
       const permalink = `https://tokeinano.com/${prefix}works/${work}/`;
       const page = html(standard.destination, language, "works", work);
@@ -172,6 +186,21 @@ test("share targets have complete localized social metadata and existing JPEG ar
       if (language === "en" && work === "bohimei") {
         assert.match(page, /data-share-title="墓碑銘 — Bohimei — Epitaph —/);
       }
+      if (language === "en" && work === "hoshinoko") {
+        assert.match(page, /data-share-title="星の子 — Hoshinoko —/);
+      }
+    }
+  }
+});
+
+test("SP4 responsive image sources all exist in the build", () => {
+  for (const segments of [[], ["works"], ["works", "hoshinoko"]]) {
+    const page = html(standard.destination, ...segments);
+    const images = [...page.matchAll(/\/images\/sp4-[\w-]+\.(?:avif|webp|jpg)/g)]
+      .map(([image]) => image);
+    assert.ok(images.length > 0);
+    for (const image of images) {
+      assert.ok(existsSync(path.join(standard.destination, ...image.split("/").filter(Boolean))), image);
     }
   }
 });

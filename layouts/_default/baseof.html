@@ -30,7 +30,7 @@
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <meta name="theme-color" content="#17141d">
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">{{ end }}
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v=20261025-2">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v=20261128-1">
   <script src="{{ "js/site.js" | relURL }}?v=20261025-2" defer></script>
 </head>
 <body{{ if not .IsHome }} class="document-page{{ if eq .Kind "page" }} work-page{{ end }}"{{ end }}>
